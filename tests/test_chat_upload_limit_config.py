@@ -16,9 +16,10 @@ def _upload(name: str, data: bytes) -> UploadFile:
     return UploadFile(filename=name, file=io.BytesIO(data))
 
 
-def test_chat_upload_limit_defaults_to_10mb(monkeypatch):
+def test_chat_upload_limit_defaults_to_50mb(monkeypatch):
     monkeypatch.delenv("ODYSSEUS_CHAT_UPLOAD_MAX_BYTES", raising=False)
 
+    assert DEFAULT_CHAT_UPLOAD_MAX_BYTES == 50 * 1024 * 1024
     assert get_chat_upload_max_bytes() == DEFAULT_CHAT_UPLOAD_MAX_BYTES
 
 
